@@ -1,0 +1,120 @@
+digraph G {
+rankdir=LR;
+SUMMARY_TABLE [shape=none, margin=0, label=<
+<table border="1" cellborder="1" cellspacing="0" cellpadding="4" >
+<tr><td><b>idx</b></td><td><b>data</b></td><td><b>next</b></td><td><b>prev</b></td><td><b>status</b></td></tr>
+<tr><td>0</td><td>0</td><td>4</td><td>5</td><td>SRVC</td></tr>
+<tr><td>1</td><td>0</td><td>6</td><td>-1</td><td>FREE</td></tr>
+<tr><td>2</td><td>33</td><td>3</td><td>4</td><td>USED</td></tr>
+<tr><td>3</td><td>44</td><td>5</td><td>2</td><td>USED</td></tr>
+<tr><td>4</td><td>22</td><td>2</td><td>0</td><td>USED</td></tr>
+<tr><td>5</td><td>55</td><td>0</td><td>3</td><td>USED</td></tr>
+<tr><td>6</td><td>0</td><td>7</td><td>-1</td><td>FREE</td></tr>
+<tr><td>7</td><td>0</td><td>8</td><td>-1</td><td>FREE</td></tr>
+<tr><td>8</td><td>0</td><td>9</td><td>-1</td><td>FREE</td></tr>
+<tr><td>9</td><td>0</td><td>10</td><td>-1</td><td>FREE</td></tr>
+<tr><td>10</td><td>0</td><td>0</td><td>-1</td><td>FREE</td></tr>
+</table>
+>];
+
+{ rank=same; node0; node1; node2; node3; node4; node5; node6; node7; node8; node9; node10; }
+
+HEAD_NODE [shape=box, style="rounded,filled", fillcolor="#FFB266", label="HEAD"];
+TAIL_NODE [shape=box, style="rounded,filled", fillcolor="#B299FF", label="TAIL"];
+FREE_NODE [shape=box, style="rounded,filled", fillcolor="#99FF99", label="FREE"];
+node0 [shape=none, margin=0, label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#FF99FF">
+<tr><td colspan="2">INDEX = 0</td></tr>
+<tr><td colspan="2">DATA = 0</td> </tr>
+<tr><td>NEXT = 4</td><td>PREV = 5</td></tr>
+</table>
+>];
+node1 [shape=none, margin=0, label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#99FF99">
+<tr><td colspan="2">INDEX = 1</td></tr>
+<tr><td colspan="2">DATA = PZN</td> </tr>
+<tr><td>NEXT = 6</td><td>PREV = -1</td></tr>
+</table>
+>];
+node2 [shape=none, margin=0, label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#80CCFF">
+<tr><td colspan="2">INDEX = 2</td></tr>
+<tr><td colspan="2">DATA = 33</td> </tr>
+<tr><td>NEXT = 3</td><td>PREV = 4</td></tr>
+</table>
+>];
+node3 [shape=none, margin=0, label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#80CCFF">
+<tr><td colspan="2">INDEX = 3</td></tr>
+<tr><td colspan="2">DATA = 44</td> </tr>
+<tr><td>NEXT = 5</td><td>PREV = 2</td></tr>
+</table>
+>];
+node4 [shape=none, margin=0, label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#FFB266">
+<tr><td colspan="2">INDEX = 4</td></tr>
+<tr><td colspan="2">DATA = 22</td> </tr>
+<tr><td>NEXT = 2</td><td>PREV = 0</td></tr>
+</table>
+>];
+node5 [shape=none, margin=0, label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#B299FF">
+<tr><td colspan="2">INDEX = 5</td></tr>
+<tr><td colspan="2">DATA = 55</td> </tr>
+<tr><td>NEXT = 0</td><td>PREV = 3</td></tr>
+</table>
+>];
+node6 [shape=none, margin=0, label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#99FF99">
+<tr><td colspan="2">INDEX = 6</td></tr>
+<tr><td colspan="2">DATA = PZN</td> </tr>
+<tr><td>NEXT = 7</td><td>PREV = -1</td></tr>
+</table>
+>];
+node7 [shape=none, margin=0, label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#99FF99">
+<tr><td colspan="2">INDEX = 7</td></tr>
+<tr><td colspan="2">DATA = PZN</td> </tr>
+<tr><td>NEXT = 8</td><td>PREV = -1</td></tr>
+</table>
+>];
+node8 [shape=none, margin=0, label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#99FF99">
+<tr><td colspan="2">INDEX = 8</td></tr>
+<tr><td colspan="2">DATA = PZN</td> </tr>
+<tr><td>NEXT = 9</td><td>PREV = -1</td></tr>
+</table>
+>];
+node9 [shape=none, margin=0, label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#99FF99">
+<tr><td colspan="2">INDEX = 9</td></tr>
+<tr><td colspan="2">DATA = PZN</td> </tr>
+<tr><td>NEXT = 10</td><td>PREV = -1</td></tr>
+</table>
+>];
+node10 [shape=none, margin=0, label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#99FF99">
+<tr><td colspan="2">INDEX = 10</td></tr>
+<tr><td colspan="2">DATA = PZN</td> </tr>
+<tr><td>NEXT = 0</td><td>PREV = -1</td></tr>
+</table>
+>];
+
+SUMMARY_TABLE -> node0 [style=invis];
+
+HEAD_NODE -> node4;
+TAIL_NODE -> node5;
+FREE_NODE -> node1;
+
+node0 -> node4 [color="black"];
+node1 -> node6 [color="black"];
+node2 -> node3 [color="black"];
+node3 -> node5 [color="black"];
+node4 -> node2 [color="black"];
+node5 -> node0 [color="black"];
+node6 -> node7 [color="black"];
+node7 -> node8 [color="black"];
+node8 -> node9 [color="black"];
+node9 -> node10 [color="black"];
+node10 -> node0 [color="black"];
+}
