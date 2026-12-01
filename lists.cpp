@@ -4,6 +4,7 @@ wrongs listInit(list_t* list, int capacity
                 ON_DBG(, const char* filename, const char* var_name, int line)) {
     #ifdef DEBUG
     LOG_CLEAR;
+    // FIXME: if list is NULL => segmentation fault
     list->file = filename;
     list->name = var_name;
     list->line = line;
@@ -50,6 +51,7 @@ listElem_t freeGet(list_t* list) {
 }
 
 wrongs freePush(list_t* list, int i) {
+	// FIXME: assert
     list->elems[i].data = poizon;
     list->elems[i].prev = -1;
     list->elems[i].next = list->next_free;
@@ -98,7 +100,7 @@ listElem_t listPop(list_t* list, int i) {
     return elem;
 }
 
-
+// 
 wrongs listExpansion(list_t* list) {
     ASSERT_OK(list);
     elem_t* temp = (elem_t*)realloc(list->elems, (list->capacity * 2 + 2) * sizeof(elem_t));
@@ -144,6 +146,7 @@ void printfWrongs(enum wrongs wrong, list_t* list, FILE* file) {
 
 void listDump(list_t* list, int i) {
     FILE* dump = fopen(logs, "a");
+    // handle fopen's errors
     fprintf(dump, "list_t \"%s\" [%p] created by %s at %d {\n", list->name,
                                                                 (wrongs*)list,
                                                                 list->file,
@@ -166,6 +169,8 @@ void listDump(list_t* list, int i) {
 }
 
 wrongs listVerify(list_t* list) {
+	// FIXME: listVerify doesn't need to log, it
+	// just checks stack and returns the corresponding error
     FILE* file = fopen(logs, "a");
 
     if (list == NULL) {
@@ -190,6 +195,7 @@ wrongs listVerify(list_t* list) {
 }
 
 void listGraph(list_t* list) {
+	// FIXME: assert
     const char* color = PINK;
     const char* status = "SRVC";
     int data_val = 0;
@@ -252,6 +258,7 @@ void listGraph(list_t* list) {
 
     fprintf(graph, "}\n");
     fclose(graph);
+    // FIXME: check system's return value
     system("dot -Tpng lst.dot -o lst_dump.png");
 }
 

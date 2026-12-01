@@ -12,10 +12,13 @@ typedef int listElem_t;
 #include <sys/stat.h>
 
 
+// TODO: use UPPERCASE for constants
+// FIXME: static const instead of pure const
 const int poizon = -999999;
 const char* logs = "logs.txt";
 const char* graph_dot = "graph.dot";
 
+// TODO: do not declare #define-s in header if it is not necessary
 #define ASSERT_OK(list) assert(listVerify(list) == ALL_OK)
 #define LIST_INIT(list, camp) listInit(&list, camp ON_DBG(, __FILE__, #list, __LINE__))
 #define TABLE_CELL_B(type) "<td><b>" type "</b></td>"
@@ -40,7 +43,9 @@ const char* graph_dot = "graph.dot";
 #define ON_DBG(...)
 #endif
 
-
+// FIXME: enum mangling, codestyle (wrongs_t ? list_err_t?)
+// Try to use lists with stack and you will understand why
+// enum mangling is needed =)
 enum wrongs {
     ALL_OK,
     LIST_OVERFLOW,
