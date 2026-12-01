@@ -1,6 +1,7 @@
 #include "lists.h"
 
-
+// TODO: build script
+// FIXME: compilation error
 
 int main() {
     list_t list;
